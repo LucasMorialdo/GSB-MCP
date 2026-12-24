@@ -1,0 +1,27 @@
+name: CI - GSB MCP Server
+
+on:
+    push:
+        branches: [ main ]
+    pull_request:
+        branches: [ main ]
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+    
+        steps:
+            - name: Checkout do repositório
+              uses: actions/checkout@v4
+            
+            - name: Configurar uv e Python
+              uses: astral-sh/setup-uv@v5
+              with:
+                enable-cache: true
+            
+            - name: Instalar dependências (travadas pelo uv.lock)
+              run: uv sync --locked
+            
+            - name: Rodar testes unitários (pytest + respx)
+              run: uv run pytest -v
+        
