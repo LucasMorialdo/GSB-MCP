@@ -1,11 +1,11 @@
 import json
 from typing import Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 from gsb_mcp.client import GsbClient
 
-mcp = FastMCP(
+mcp = MCPServer(
     "gsb_mcp",
     instructions=(
         "Servidor MCP para consultar e gerenciar dados de bioinformática na API GSB "
