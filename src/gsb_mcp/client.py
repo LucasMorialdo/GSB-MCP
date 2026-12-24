@@ -132,8 +132,8 @@ class GsbClient():
         gc_max: float | None = None,
         tag: str | None = None,
         q: str | None = None,
-        page: int =0,
-        size: int =20
+        page: int = 0,
+        size: int = 20
     ) -> dict[str, Any]:
         return await self._request(
             "GET",
